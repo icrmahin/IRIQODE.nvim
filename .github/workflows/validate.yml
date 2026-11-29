@@ -1,0 +1,27 @@
+name: Validate IRIQODE.nvim
+
+on:
+  push:
+    branches: [main, "feat/**", "fix/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-test:
+    name: Neovim headless smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Neovim
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes neovim
+
+      - name: Run colorscheme smoke test
+        run: nvim --headless -u NONE -i NONE -c "lua dofile('tests/smoke.lua')"
