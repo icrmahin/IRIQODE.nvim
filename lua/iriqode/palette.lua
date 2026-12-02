@@ -4,7 +4,7 @@ local colors = {
   base = "#131211",
   surface = "#141414",
   elevated = "#181818",
-  border = "#4A4949",
+  border = "#FCFCFC3D",
   selection = "#2A2926",
 
   -- Foreground hierarchy.
