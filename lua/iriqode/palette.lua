@@ -1,13 +1,16 @@
 local colors = {
   -- Workbench foundation.
-  bg = "#090B10",
-  surface = "#11151D",
-  elevated = "#171C26",
-  border = "#252936",
-  selection = "#30344A",
+  bg = "#121111",
+  base = "#131211",
+  surface = "#141414",
+  elevated = "#181818",
+  border = "#4A4949",
+  selection = "#2A2926",
 
   -- Foreground hierarchy.
-  fg = "#E8EAF0",
+  fg = "#FCFCFC",
+  ui_soft = "#D7D7D7",
+  ui_muted = "#8A8A8A",
   fg_soft = "#C5CAD6",
   fg_muted = "#AEB6C5",
   muted = "#737C8D",

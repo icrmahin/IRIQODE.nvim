@@ -2,17 +2,18 @@
 
 **A spectral dark colorscheme for Neovim.**
 
-IRIQODE brings the IRIQODE editor palette to Neovim: a quiet near-black workspace with a deliberate spectrum of coral, rose, pink, violet, indigo, blue, and cyan. Syntax colors carry semantic meaning; interface surfaces stay restrained.
+IRIQODE brings the current IRIQODE 0.3.0 visual system to Neovim: neutral-black editor and workbench layers, white-neutral UI, and the original spectral syntax palette. Syntax mappings remain unchanged.
 
 ## Preview palette
 
 | Role | Color |
 |---|---|
-| Editor background | `#090B10` |
-| Base surface | `#11151D` |
-| Elevated surface | `#171C26` |
-| Border | `#252936` |
-| Foreground | `#E8EAF0` |
+| Editor background | `#121111` |
+| Base workbench | `#131211` |
+| Secondary surface | `#141414` |
+| Elevated surface | `#181818` |
+| White-alpha border equivalent | `#4A4949` |
+| UI foreground | `#FCFCFC` |
 | Local variables | `#FF806B` |
 | Parameters | `#F39A86` |
 | Properties | `#E995B9` |
@@ -93,7 +94,7 @@ You can also reapply the theme programmatically:
 ```lua
 require("iriqode").setup({
   overrides = {
-    CursorLine = { bg = "#171C26" },
+    CursorLine = { bg = "#141414" },
   },
 })
 ```
@@ -111,7 +112,7 @@ Plugin highlight groups are defined when the theme loads; plugins remain optiona
 
 ## Design parity
 
-The Neovim port follows the same palette and semantic intent as the VS Code IRIQODE theme. Exact token coverage can differ by parser, language server, and plugin. Terminal window decorations, tab bars, and title bars belong to the terminal emulator or external UI and are outside a Neovim colorscheme's control.
+The Neovim port follows the current VS Code IRIQODE 0.3.0 neutral-black workbench: editor `#121111`, base `#131211`, secondary `#141414`, and elevated UI `#181818`. Neovim highlight groups use opaque neutral gray `#4A4949` to approximate VS Code's translucent white separators. Syntax and terminal ANSI palettes remain unchanged. Exact token coverage can differ by parser, language server, and plugin. Terminal window decorations, tab bars, and title bars belong to the terminal emulator or external UI and are outside a Neovim colorscheme's control.
 
 ## Development
 

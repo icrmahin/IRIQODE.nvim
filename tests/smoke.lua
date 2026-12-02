@@ -9,7 +9,16 @@ local function get_hl(name)
 end
 
 local normal = get_hl("Normal")
-assert(normal.bg == tonumber("090B10", 16), "Normal background does not match IRIQODE")
+assert(normal.bg == tonumber("121111", 16), "Normal background does not match IRIQODE")
+
+local float = get_hl("NormalFloat")
+assert(float.bg == tonumber("181818", 16), "Float surface is not layered")
+
+local separator = get_hl("WinSeparator")
+assert(separator.fg == tonumber("4A4949", 16), "Separator color is not neutral white-blended gray")
+
+local visual = get_hl("Visual")
+assert(visual.bg == tonumber("2A2926", 16), "Selection surface is incorrect")
 
 local parameter = get_hl("@variable.parameter")
 assert(parameter.fg == tonumber("F39A86", 16), "Tree-sitter parameter color is incorrect")
