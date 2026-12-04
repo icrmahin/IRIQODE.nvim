@@ -13,6 +13,8 @@ IRIQODE brings the current IRIQODE 0.3.0 visual system to Neovim: neutral-black 
 | Secondary surface | `#141414` |
 | Elevated surface | `#181818` |
 | White-alpha border equivalent | `#4A4949` |
+| Editor text selection | `#302F2C` |
+| Popup/list selection | `#2A2926` |
 | UI foreground | `#FCFCFC` |
 | Local variables | `#FF806B` |
 | Parameters | `#F39A86` |
@@ -112,7 +114,7 @@ Plugin highlight groups are defined when the theme loads; plugins remain optiona
 
 ## Design parity
 
-The Neovim port follows the current VS Code IRIQODE 0.3.0 neutral-black workbench: editor `#121111`, base `#131211`, secondary `#141414`, and elevated UI `#181818`. Neovim highlight groups use opaque neutral gray `#4A4949` to approximate VS Code's translucent white separators. Syntax and terminal ANSI palettes remain unchanged. Exact token coverage can differ by parser, language server, and plugin. Terminal window decorations, tab bars, and title bars belong to the terminal emulator or external UI and are outside a Neovim colorscheme's control.
+The Neovim port follows the current VS Code IRIQODE 0.3.0 neutral-black workbench: editor `#121111`, base `#131211`, secondary `#141414`, and elevated UI `#181818`. Neovim highlight groups use opaque neutral gray `#4A4949` to approximate VS Code's translucent white separators. Editor text selections use `#302F2C`; popup and list selections use `#2A2926`. Syntax and terminal ANSI palettes remain unchanged. Exact token coverage can differ by parser, language server, and plugin. Terminal window decorations, tab bars, and title bars belong to the terminal emulator or external UI and are outside a Neovim colorscheme's control.
 
 ## Development
 

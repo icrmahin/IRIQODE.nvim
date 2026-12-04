@@ -4,7 +4,8 @@ local colors = {
   base = "#131211",
   surface = "#141414",
   elevated = "#181818",
-  border = "#FCFCFC3D",
+  border = "#4A4949", -- opaque blend of VS Code #FCFCFC3D over #121111
+  editor_selection = "#302F2C",
   selection = "#2A2926",
 
   -- Foreground hierarchy.
