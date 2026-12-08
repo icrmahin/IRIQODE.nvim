@@ -11,6 +11,15 @@ end
 local normal = get_hl("Normal")
 assert(normal.bg == tonumber("121111", 16), "Normal background does not match IRIQODE")
 
+local cursor = get_hl("Cursor")
+assert(cursor.bg == tonumber("FCFCFC", 16), "Cursor color does not match VS Code")
+
+local line_number = get_hl("LineNr")
+assert(line_number.fg == tonumber("707070", 16), "Line number alpha color is not composited correctly")
+
+local active_line_number = get_hl("CursorLineNr")
+assert(active_line_number.fg == tonumber("FCFCFC", 16), "Active line number does not match VS Code")
+
 local float = get_hl("NormalFloat")
 assert(float.bg == tonumber("181818", 16), "Float surface is not layered")
 
@@ -38,6 +47,27 @@ assert(local_variable.fg == tonumber("FF806B", 16), "Tree-sitter variable syntax
 
 local keyword = get_hl("@keyword")
 assert(keyword.fg == tonumber("A58BFF", 16), "Tree-sitter keyword syntax color changed")
+
+local keyword_type = get_hl("@keyword.type")
+assert(keyword_type.fg == tonumber("A58BFF", 16), "Type keyword does not match VS Code")
+
+local keyword_default = get_hl("@keyword.default")
+assert(keyword_default.fg == tonumber("E995B9", 16), "Default keyword does not match VS Code")
+
+local heading_one = get_hl("@markup.heading.1")
+assert(heading_one.fg == tonumber("73AFFF", 16), "Markdown heading does not match VS Code")
+
+local icon_pack = require("iriqode.icons")
+local mini_icons = icon_pack.mini_icons()
+assert(mini_icons.extension.dart and mini_icons.extension.dart.glyph, "IRIQODE Dart icon mapping is missing")
+assert(mini_icons.file[".gitignore"] and mini_icons.file[".gitignore"].glyph, "IRIQODE filename icon mapping is missing")
+assert(mini_icons.directory.src and mini_icons.directory.src.glyph, "IRIQODE source-folder mapping is missing")
+assert(get_hl(mini_icons.extension.dart.hl).fg ~= nil, "IRIQODE file icon highlight is missing")
+assert(get_hl(mini_icons.directory.src.hl).fg == tonumber("E72100", 16), "IRIQODE source-folder color is incorrect")
+
+local devicons = icon_pack.web_devicons()
+assert(devicons.override_by_extension.dart and devicons.override_by_extension.dart.icon, "nvim-web-devicons extension mapping is missing")
+assert(devicons.override_by_filename[".gitignore"] and devicons.override_by_filename[".gitignore"].icon, "nvim-web-devicons filename mapping is missing")
 
 assert(vim.g.terminal_color_0 == "#252936", "terminal ANSI black is incorrect")
 assert(vim.g.terminal_color_15 == "#FFFFFF", "terminal ANSI bright white is incorrect")
