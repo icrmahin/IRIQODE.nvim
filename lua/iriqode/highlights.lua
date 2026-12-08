@@ -11,15 +11,15 @@ function M.build(c)
     FloatFooter = { fg = c.muted, bg = c.elevated },
     SignColumn = { fg = c.muted, bg = c.bg },
     EndOfBuffer = { fg = c.bg, bg = c.bg },
-    LineNr = { fg = c.ui_muted, bg = c.bg },
-    CursorLineNr = { fg = c.ui_soft, bg = c.surface, bold = true },
+    LineNr = { fg = c.line_number, bg = c.bg },
+    CursorLineNr = { fg = c.fg, bg = c.surface, bold = true },
     CursorLine = { bg = c.surface },
     CursorColumn = { bg = c.surface },
     ColorColumn = { bg = c.surface },
-    Cursor = { fg = c.bg, bg = c.coral },
-    lCursor = { fg = c.bg, bg = c.coral },
-    TermCursor = { fg = c.bg, bg = c.coral },
-    TermCursorNC = { fg = c.bg, bg = c.muted },
+    Cursor = { fg = c.bg, bg = c.fg },
+    lCursor = { fg = c.bg, bg = c.fg },
+    TermCursor = { fg = c.bg, bg = c.fg },
+    TermCursorNC = { fg = c.bg, bg = c.line_number },
     Visual = { fg = c.fg, bg = c.editor_selection },
     VisualNOS = { fg = c.fg, bg = c.editor_selection },
     Search = { fg = c.bg, bg = c.violet },
@@ -41,7 +41,7 @@ function M.build(c)
     Pmenu = { fg = c.fg, bg = c.elevated },
     PmenuSel = { fg = c.fg, bg = c.selection, bold = true },
     PmenuSbar = { bg = c.surface },
-    PmenuThumb = { bg = c.indigo },
+    PmenuThumb = { bg = c.border },
     WildMenu = { fg = c.bg, bg = c.indigo },
     Question = { fg = c.cyan },
     MoreMsg = { fg = c.cyan },
@@ -136,11 +136,12 @@ function M.build(c)
     ["@keyword.import"] = { fg = c.keyword },
     ["@keyword.operator"] = { fg = c.fg_soft },
     ["@keyword.repeat"] = { fg = c.keyword },
-    ["@keyword.return"] = { fg = c.pink },
-    ["@keyword.type"] = { fg = c.type_cyan },
+    ["@keyword.return"] = { fg = c.keyword },
+    ["@keyword.type"] = { fg = c.keyword },
+    ["@keyword.default"] = { fg = c.pink },
     ["@label"] = { fg = c.pink },
     ["@markup.heading"] = { fg = c.blue, bold = true },
-    ["@markup.heading.1"] = { fg = c.indigo, bold = true },
+    ["@markup.heading.1"] = { fg = c.blue, bold = true },
     ["@markup.heading.2"] = { fg = c.blue, bold = true },
     ["@markup.italic"] = { fg = c.pink, italic = true },
     ["@markup.strong"] = { fg = c.rose, bold = true },
@@ -351,6 +352,11 @@ function M.build(c)
   groups["@text.title"] = { link = "@markup.heading" }
   groups["@text.literal"] = { link = "@markup.raw" }
   groups["@text.reference"] = { link = "@markup.link" }
+
+  -- Colored file and semantic-folder icon groups for LazyVim's icon providers.
+  for name, spec in pairs(require("iriqode.icons").highlights()) do
+    groups[name] = spec
+  end
 
   return groups
 end
