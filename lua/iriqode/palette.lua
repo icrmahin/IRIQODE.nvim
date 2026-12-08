@@ -2,6 +2,7 @@ local colors = {
   -- Workbench foundation.
   bg = "#121111",
   base = "#131211",
+  line_number = "#707070", -- VS Code #FCFCFC66 composited over #121111
   surface = "#141414",
   elevated = "#181818",
   border = "#4A4949", -- opaque blend of VS Code #FCFCFC3D over #121111
