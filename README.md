@@ -66,6 +66,44 @@ use({
 })
 ```
 
+
+## LazyVim icon integration
+
+IRIQODE reuses the same file-name, extension, and purpose-specific folder mappings as the VS Code icon theme. Terminal Neovim cannot render the original SVG artwork as normal file-list icons, so this integration translates the IRIQODE taxonomy into colored Nerd Font glyph equivalents and preserves the purpose-based folder colors.
+
+Create `lua/plugins/iriqode.lua` in your LazyVim configuration:
+
+```lua
+return {
+  {
+    "icrmahin/IRIQODE.nvim",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      require("iriqode").setup()
+      vim.cmd.colorscheme("iriqode")
+    end,
+  },
+  {
+    "nvim-mini/mini.icons",
+    optional = true,
+    opts = function(_, opts)
+      return require("iriqode.icons").apply_mini_icons(opts)
+    end,
+  },
+  {
+    "nvim-tree/nvim-web-devicons",
+    optional = true,
+    opts = function(_, opts)
+      return require("iriqode.icons").apply_web_devicons(opts)
+    end,
+  },
+}
+```
+
+LazyVim's default `mini.icons` provider receives IRIQODE filename, extension, and directory mappings. The optional `nvim-web-devicons` override supports plugins using that API. A Nerd Font is required.
+
+
 ## Configuration
 
 IRIQODE works without configuration. Set `vim.g.iriqode_config` before loading the colorscheme to customize it:
@@ -114,7 +152,7 @@ Plugin highlight groups are defined when the theme loads; plugins remain optiona
 
 ## Design parity
 
-The Neovim port follows the current VS Code IRIQODE 0.3.0 neutral-black workbench: editor `#121111`, base `#131211`, secondary `#141414`, and elevated UI `#181818`. Neovim highlight groups use opaque neutral gray `#4A4949` to approximate VS Code's translucent white separators. Editor text selections use `#302F2C`; popup and list selections use `#2A2926`. Syntax and terminal ANSI palettes remain unchanged. Exact token coverage can differ by parser, language server, and plugin. Terminal window decorations, tab bars, and title bars belong to the terminal emulator or external UI and are outside a Neovim colorscheme's control.
+The Neovim port follows the current VS Code IRIQODE 0.3.0 neutral-black workbench: editor `#121111`, base `#131211`, secondary `#141414`, and elevated UI `#181818`. Neovim highlight groups use opaque neutral gray `#4A4949` to approximate VS Code's translucent white separators. Editor text selections use `#302F2C`; popup and list selections use `#2A2926`. The cursor and line-number colors are explicitly composited to match the VS Code values. Syntax and terminal ANSI palettes remain unchanged. Exact token coverage can differ by parser, language server, and plugin. Terminal window decorations, tab bars, and title bars belong to the terminal emulator or external UI and are outside a Neovim colorscheme's control.
 
 ## Development
 
